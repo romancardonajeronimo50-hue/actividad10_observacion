@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Validador de Salidas Rurales para observar resultados, interpretar mensajes y validar objetivos funcionales en una mini-solución web." />
+  <title>Validador de Salidas Rurales</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#contenidoPrincipal">Saltar al contenido principal</a>
+
+  <div class="cinema-bg" aria-hidden="true">
+    <span class="orb orb-uno"></span>
+    <span class="orb orb-dos"></span>
+    <span class="orb orb-tres"></span>
+    <span class="grain"></span>
+  </div>
+
+  <main class="app" id="contenidoPrincipal">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="etiqueta">Semana 10 · Unidad 2 · Diagnóstico web</p>
+        <h1>Validador de Salidas Rurales</h1>
+        <p>
+          Observa resultados, interpreta mensajes y valida si el sistema cumple el objetivo esperado antes de reportar una producción rural.
+        </p>
+        <div class="hero-actions" aria-label="Acciones rápidas">
+          <a href="#formRegistro" class="hero-link">Validar registro</a>
+          <a href="#tablaPruebas" class="hero-link secundario-link">Ver pruebas</a>
+        </div>
+      </div>
+      <div class="hero-card" aria-label="Indicador visual de calidad">
+        <span class="hero-kicker">Estado</span>
+        <strong>Control de salidas activo</strong>
+        <small>Error · Advertencia · Éxito</small>
+      </div>
+    </header>
+
+    <section class="panel objetivo" aria-labelledby="tituloObjetivo">
+      <div>
+        <p class="section-kicker">Objetivo funcional</p>
+        <h2 id="tituloObjetivo">Lo que debe cumplir el sistema</h2>
+      </div>
+      <p id="objetivoTexto">
+        Validar registros de producción rural y mostrar una salida clara de error, advertencia o éxito.
+      </p>
+    </section>
+
+    <section class="metricas" aria-label="Indicadores de diagnóstico">
+      <article class="metric-card">
+        <span class="metric-icon">✓</span>
+        <strong id="metricValidadas">0</strong>
+        <p>Validaciones realizadas</p>
+      </article>
+      <article class="metric-card">
+        <span class="metric-icon">!</span>
+        <strong id="metricAdvertencias">0</strong>
+        <p>Advertencias detectadas</p>
+      </article>
+      <article class="metric-card">
+        <span class="metric-icon">×</span>
+        <strong id="metricErrores">0</strong>
+        <p>Errores detectados</p>
+      </article>
+    </section>
+
+    <section class="layout">
+      <form class="panel formulario" id="formRegistro" autocomplete="off">
+        <p class="section-kicker">Entrada de datos</p>
+        <h2>Datos de prueba</h2>
+
+        <div class="campo">
+          <label for="dia">Día o fecha</label>
+          <input type="text" id="dia" placeholder="Ejemplo: Lunes" />
+        </div>
+
+        <div class="campo-grid">
+          <div class="campo">
+            <label for="leche">Litros de leche</label>
+            <input type="text" id="leche" inputmode="decimal" placeholder="Ejemplo: 10" />
+          </div>
+
+          <div class="campo">
+            <label for="maiz">Kilos de maíz</label>
+            <input type="text" id="maiz" inputmode="decimal" placeholder="Ejemplo: 20" />
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="responsable">Responsable</label>
+          <input type="text" id="responsable" placeholder="Ejemplo: Ana" />
+        </div>
+
+        <div class="acciones">
+          <button type="button" id="btnValidar">Validar salida</button>
+          <button type="button" id="btnCasos" class="secundario">Ejecutar casos de prueba</button>
+          <button type="button" id="btnLimpiar" class="fantasma">Limpiar</button>
+        </div>
+      </form>
+
+      <section class="panel resultado" aria-labelledby="tituloSalida">
+        <p class="section-kicker">Salida del sistema</p>
+        <h2 id="tituloSalida">Resultado generado</h2>
+        <div id="salidaSistema" class="salida salida-info" aria-live="polite">Aún no se ha ejecutado ninguna prueba.</div>
+
+        <div class="diagnostico-grid">
+          <article>
+            <h3>Interpretación del mensaje</h3>
+            <p id="interpretacion">Pendiente por analizar.</p>
+          </article>
+          <article>
+            <h3>Validación del objetivo</h3>
+            <p id="validacionObjetivo">Pendiente por validar.</p>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <section class="panel panel-pruebas" aria-labelledby="tituloPruebas">
+      <div class="panel-header">
+        <div>
+          <p class="section-kicker">Comparación técnica</p>
+          <h2 id="tituloPruebas">Tabla de casos de prueba</h2>
+          <p>
+            Ejecuta los casos y revisa si el resultado obtenido coincide con el resultado esperado.
+          </p>
+        </div>
+        <div class="acciones export-actions">
+          <button type="button" id="btnExportarCSV" class="fantasma">Exportar CSV</button>
+          <button type="button" id="btnExportarJSON" class="fantasma">Exportar JSON</button>
+        </div>
+      </div>
+
+      <div class="tabla-contenedor">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Caso</th>
+              <th scope="col">Entrada</th>
+              <th scope="col">Esperado</th>
+              <th scope="col">Obtenido</th>
+              <th scope="col">¿Cumple?</th>
+              <th scope="col">Interpretación</th>
+            </tr>
+          </thead>
+          <tbody id="tablaPruebas">
+            <tr>
+              <td colspan="6">Sin pruebas ejecutadas.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel historial-panel" aria-labelledby="tituloHistorial">
+      <div class="panel-header">
+        <div>
+          <p class="section-kicker">Trazabilidad</p>
+          <h2 id="tituloHistorial">Historial de salidas observadas</h2>
+        </div>
+        <button type="button" id="btnLimpiarHistorial" class="fantasma">Borrar historial</button>
+      </div>
+      <ul id="historialLista" class="historial-lista" aria-live="polite">
+        <li>No hay registros recientes.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
